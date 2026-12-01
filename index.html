@@ -1464,7 +1464,8 @@ footer p { color: var(--muted); font-size: .9rem; }
     section.hidden = false;
     grid.hidden = false;
     grid.innerHTML = others.map(function (w) {
-      return '<a class="mhm-archive-card sticker" href="#monday/' + w.slug + '">' +
+      var cardTheme = '--mhm-a:' + w.theme.a + ';--mhm-a-text:' + w.theme.aText + ';--mhm-b:' + w.theme.b + ';';
+      return '<a class="mhm-archive-card sticker" href="#monday/' + w.slug + '" style="' + cardTheme + '">' +
         '<span class="week mini" aria-hidden="true"><small>Week of</small><b>' + w.dateLabel + '</b></span>' +
         '<h4>' + w.titlePrefix + ' <em>' + w.accent + '</em></h4>' +
         '<p>' + w.summary + '</p></a>';

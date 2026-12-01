@@ -152,19 +152,16 @@ td.yes { color: var(--turtle); font-weight: 600; }
 .script .say { font-family: var(--script); font-size: 1.4rem; color: var(--hibiscus); }
 .source { margin-top: 28px; font-size: .85rem; color: var(--muted); }
 
-/* Mental Health Monday — this week's theme (the effects of social
-   media): frosty winter blue + pine green, matching this week's
-   Instagram graphic */
+/* Mental Health Monday — each week sets its own --mhm-* theme vars
+   via JS (see the mhmWeeks script); these rules just consume them so
+   a new week is a data entry, not a CSS change */
 #monday {
-  --mhm-a: #3f7ea6;
-  --mhm-a-text: #1f5a80;
-  --mhm-b: #5f9d6e;
-  --mhm-tint: #eef5fa;
-  background-color: #eef5fa;
-  background-image: repeating-linear-gradient(90deg, rgba(63,126,166,.12) 0 16px, transparent 16px 32px);
+  background-color: var(--mhm-tint);
+  background-image: repeating-linear-gradient(90deg, var(--mhm-stripe) 0 16px, transparent 16px 32px);
   border-block-color: var(--mhm-a);
 }
 #monday .pin { color: var(--mhm-a); }
+#monday .eyebrow { color: var(--mhm-a-text); }
 #monday h2 em { color: var(--mhm-a); }
 #monday .week { border-color: var(--mhm-b); }
 #monday .week::before { background: var(--mhm-a); }
@@ -175,6 +172,22 @@ td.yes { color: var(--turtle); font-weight: 600; }
 #monday .mhm-corner.tl { top: 8px; left: 8px; }
 #monday .mhm-corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
 #monday .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Archived-week banner */
+#monday .mhm-archive-banner { margin: 0 0 20px; padding: 10px 16px; border-radius: 10px; background: var(--surface); border: 2px dashed var(--mhm-a); color: var(--fg); font-size: .92rem; font-weight: 600; text-align: center; }
+#monday .mhm-archive-banner a { color: var(--mhm-a-text); font-weight: 700; }
+
+/* Past weeks: a card grid, 3/2/1 columns, lonely last row centered */
+#monday .mhm-archive-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 8px; }
+#monday .mhm-archive-card { flex: 0 1 calc(33.333% - 14px); min-width: 220px; padding: 20px; display: grid; gap: 10px; justify-items: start; text-decoration: none; color: inherit; rotate: -.5deg; transition: transform .15s ease; }
+#monday .mhm-archive-card:nth-child(2n) { rotate: .5deg; }
+#monday .mhm-archive-card:hover { transform: translateY(-3px); }
+#monday .mhm-archive-card .week.mini { rotate: 0deg; align-self: start; transform-origin: top left; transform: scale(.82); margin-bottom: -6px; }
+#monday .mhm-archive-card h4 { font-family: var(--display); font-size: 1.1rem; margin: 0; }
+#monday .mhm-archive-card h4 em { font-style: normal; color: var(--mhm-a); }
+#monday .mhm-archive-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+@media (max-width: 900px) { #monday .mhm-archive-card { flex-basis: calc(50% - 10px); } }
+@media (max-width: 560px) { #monday .mhm-archive-card { flex-basis: 100%; } }
 
 /* Why are they important?: a light icon row instead of heavy cards */
 #monday .why-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 16px; margin-top: 8px; }
@@ -266,6 +279,31 @@ td.yes { color: var(--turtle); font-weight: 600; }
 /* Important reminders: a pull-quote instead of a second dashed box */
 #monday .mhm-pullquote { margin-top: 12px; padding: 22px 26px 22px 30px; border-left: 6px solid var(--mhm-a); background: var(--mhm-tint, var(--pink-soft)); border-radius: 4px 16px 16px 4px; position: relative; font-size: 1.05rem; color: var(--fg); }
 #monday .mhm-pullquote::before { content: "✿"; position: absolute; top: -14px; left: -14px; width: 30px; height: 30px; border-radius: 50%; background: var(--mhm-a-text); color: #fff; display: grid; place-items: center; font-size: .95rem; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
+
+/* Notification storm: a retro desktop game, Social Media week's interactive */
+#monday .ns-wrap { margin-top: 8px; font-family: "Courier New", ui-monospace, Menlo, Consolas, monospace; }
+#monday .ns-desktop { position: relative; width: 100%; height: 420px; max-height: 60vh; border: 3px solid #185fa5; border-radius: 14px; background: #dbe9f8; overflow: hidden; box-shadow: 0 10px 22px -14px rgba(24,95,165,.45); }
+@media (max-width: 640px) { #monday .ns-desktop { height: 360px; } }
+#monday .ns-screen { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: 10px; padding: 24px; text-align: center; }
+#monday .ns-icon { width: 40px; height: 40px; color: #185fa5; }
+#monday .ns-exe { font-weight: 700; font-size: 1.05rem; color: #0f3c66; margin: 0; }
+#monday .ns-desc { font-size: .88rem; color: #1b3a57; max-width: 320px; margin: 0; line-height: 1.55; }
+#monday .ns-tip { color: #2e5478; font-size: .82rem; }
+#monday .ns-btn, #monday .ns-off-btn { all: unset; box-sizing: border-box; cursor: pointer; font-family: inherit; font-size: .85rem; font-weight: 700; padding: 9px 20px; border-radius: 4px; background: #185fa5; color: #fff; border: 2px solid #0f3c66; box-shadow: inset 0 -2px 0 rgba(0,0,0,.2); min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+#monday .ns-btn:hover, #monday .ns-off-btn:hover { background: #0f3c66; }
+#monday .ns-btn:focus-visible, #monday .ns-off-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+#monday .ns-controls { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+#monday .ns-status { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; margin: 0; font-family: "Courier New", ui-monospace, monospace; }
+
+#monday .ns-popup { position: absolute; width: 190px; background: #ececec; border: 2px solid #185fa5; border-radius: 4px; box-shadow: 0 6px 14px -8px rgba(0,0,0,.45); overflow: hidden; animation: ns-pop-in .18s ease-out; }
+#monday .ns-popup-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #185fa5; color: #fff; font-size: .68rem; font-weight: 700; padding: 3px 4px 3px 8px; letter-spacing: .02em; }
+#monday .ns-popup-controls { display: flex; gap: 3px; }
+#monday .ns-popup-min { display: inline-grid; place-items: center; width: 22px; height: 20px; border: 1px solid rgba(255,255,255,.6); font-size: .75rem; line-height: 1; }
+#monday .ns-popup-close { all: unset; box-sizing: border-box; cursor: pointer; touch-action: manipulation; display: inline-grid; place-items: center; width: 26px; height: 24px; min-width: 26px; min-height: 24px; border: 1px solid rgba(255,255,255,.6); color: #fff; font-size: .82rem; font-weight: 700; }
+#monday .ns-popup-close:hover { background: #d1455a; }
+#monday .ns-popup-close:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+#monday .ns-popup-body { padding: 10px; font-size: .78rem; color: #16314d; line-height: 1.4; }
+@keyframes ns-pop-in { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* Members: taped-up profile cards */
 .members { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; margin-top: 8px; }
@@ -415,163 +453,25 @@ footer p { color: var(--muted); font-size: .9rem; }
      ========================================================= -->
 <section class="mhm home-view" id="monday" style="margin-top: clamp(48px, 8vw, 88px);">
   <span class="pin" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1Z"/></svg></span>
-  <svg class="mhm-corner tl" viewBox="0 0 160 160" aria-hidden="true">
-    <g transform="translate(58 58)" stroke="var(--mhm-a)" stroke-width="4" stroke-linecap="round" fill="none">
-      <path d="M0 -38 L0 38 M-32.9 -19 L32.9 19 M-32.9 19 L32.9 -19"/>
-      <g stroke="var(--mhm-b)" stroke-width="3">
-        <path d="M0 -38 l-9 9 M0 -38 l9 9 M0 38 l-9 -9 M0 38 l9 -9"/>
-        <path d="M-32.9 -19 l-2 12 M-32.9 -19 l12 3 M32.9 19 l2 -12 M32.9 19 l-12 -3"/>
-        <path d="M-32.9 19 l12 -3 M-32.9 19 l-2 -12 M32.9 -19 l-12 3 M32.9 -19 l2 12"/>
-      </g>
-    </g>
-    <circle cx="112" cy="38" r="3" style="fill:var(--mhm-a)" opacity=".55"/>
-    <circle cx="124" cy="52" r="2.4" style="fill:var(--mhm-b)" opacity=".5"/>
-    <circle cx="30" cy="112" r="2.4" style="fill:var(--mhm-b)" opacity=".45"/>
-    <circle cx="20" cy="128" r="2" style="fill:var(--mhm-a)" opacity=".4"/>
-  </svg>
-  <svg class="mhm-corner tr" viewBox="0 0 160 160" aria-hidden="true">
-    <g transform="translate(58 58)" stroke="var(--mhm-a)" stroke-width="4" stroke-linecap="round" fill="none">
-      <path d="M0 -38 L0 38 M-32.9 -19 L32.9 19 M-32.9 19 L32.9 -19"/>
-      <g stroke="var(--mhm-b)" stroke-width="3">
-        <path d="M0 -38 l-9 9 M0 -38 l9 9 M0 38 l-9 -9 M0 38 l9 -9"/>
-        <path d="M-32.9 -19 l-2 12 M-32.9 -19 l12 3 M32.9 19 l2 -12 M32.9 19 l-12 -3"/>
-        <path d="M-32.9 19 l12 -3 M-32.9 19 l-2 -12 M32.9 -19 l-12 3 M32.9 -19 l2 12"/>
-      </g>
-    </g>
-    <circle cx="112" cy="38" r="3" style="fill:var(--mhm-a)" opacity=".55"/>
-    <circle cx="124" cy="52" r="2.4" style="fill:var(--mhm-b)" opacity=".5"/>
-    <circle cx="30" cy="112" r="2.4" style="fill:var(--mhm-b)" opacity=".45"/>
-    <circle cx="20" cy="128" r="2" style="fill:var(--mhm-a)" opacity=".4"/>
-  </svg>
+  <svg class="mhm-corner tl" id="mhmCornerTL" viewBox="0 0 160 160" aria-hidden="true"></svg>
+  <svg class="mhm-corner tr" id="mhmCornerTR" viewBox="0 0 160 160" aria-hidden="true"></svg>
   <div class="wrap">
+    <p class="mhm-archive-banner" id="mhmBanner" hidden>You're viewing a past week. <a href="#monday">See this week's topic →</a></p>
     <div class="mhm-top">
       <div class="sec-head" style="margin: 0;">
-        <p class="eyebrow" style="color: #1f5a80;">Mental Health Monday · This week</p>
-        <h2>The Effects of <em>Social Media</em></h2>
+        <p class="eyebrow" id="mhmEyebrow">Mental Health Monday</p>
+        <h2 id="mhmTitle"></h2>
       </div>
-      <div class="week" aria-label="Week of Monday, November 30, 2026"><small>Week of</small><b>Nov 30</b></div>
+      <div class="week" id="mhmWeekBadge"><small>Week of</small><b id="mhmWeekLabel"></b></div>
     </div>
 
-    <p class="def">Social media is any digital platform that lets people create profiles, build communities, and express themselves. It can be a confusing world to navigate — a helpful, enjoyable refuge one moment, and a trigger for unhealthy mental health habits the next.</p>
+    <div id="mhmBody"></div>
 
-    <div class="sub">
-      <h3 style="font-weight: 700; font-size: 1.5rem;">What counts as social media?</h3>
+    <div class="sub" id="mhmArchiveSection">
+      <h3 style="font-weight: 700; font-size: 1.5rem;">Past weeks</h3>
+      <p class="lede">Catch up on an earlier topic.</p>
     </div>
-    <div class="why-grid">
-      <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span>
-        <span class="why-label">Instagram</span>
-        <p>Sharing photos and stories.</p>
-      </div>
-      <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l6 3-6 3z"/></svg></span>
-        <span class="why-label">YouTube</span>
-        <p>Watching and creating videos.</p>
-      </div>
-      <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
-        <span class="why-label">TikTok</span>
-        <p>Short clips and trends.</p>
-      </div>
-      <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-        <span class="why-label">Snapchat</span>
-        <p>Quick chats and disappearing posts.</p>
-      </div>
-    </div>
-
-    <div class="sub">
-      <h3 style="font-weight: 700; font-size: 1.5rem;">Does it help or hurt mental health?</h3>
-    </div>
-    <div class="rel-compare">
-      <div class="rel-col good">
-        <h4>It can help by…</h4>
-        <ul>
-          <li>Improving your sense of belonging</li>
-          <li>Encouraging meaningful connections with others</li>
-          <li>Helping you discover your own identity</li>
-          <li>Offering resources and support when you need them</li>
-          <li>Providing stress relief and enjoyment</li>
-        </ul>
-      </div>
-      <div class="rel-col bad">
-        <h4>It can hurt by…</h4>
-        <ul>
-          <li>Encouraging social and body image comparison</li>
-          <li>Lowering self-esteem</li>
-          <li>Fueling FOMO and compulsive checking</li>
-          <li>Overloading your brain's dopamine pathways</li>
-          <li>Enabling cyberbullying</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="sub">
-      <h3 style="font-weight: 700; font-size: 1.5rem;">Using social media mindfully</h3>
-      <p class="lede">Check off the ones you'll try this week — it's saved right here in your browser.</p>
-    </div>
-    <ol class="step-timeline" id="stepTimeline" data-storage-key="mhm-2026-11-30-steps">
-      <li class="step-timeline-item">
-        <span class="step-num" aria-hidden="true">1</span>
-        <div class="step-body">
-          <p class="step-title">Set boundaries for yourself</p>
-          <p class="step-sub">Stay away from accounts that bully, compare, or put others down.</p>
-          <label class="step-toggle"><input type="checkbox" data-step="1"><span>Try this week</span></label>
-        </div>
-      </li>
-      <li class="step-timeline-item">
-        <span class="step-num" aria-hidden="true">2</span>
-        <div class="step-body">
-          <p class="step-title">Remember what you see is a snapshot</p>
-          <p class="step-sub">Not someone's full, unfiltered reality.</p>
-          <label class="step-toggle"><input type="checkbox" data-step="2"><span>Try this week</span></label>
-        </div>
-      </li>
-      <li class="step-timeline-item">
-        <span class="step-num" aria-hidden="true">3</span>
-        <div class="step-body">
-          <p class="step-title">Check in with your mood</p>
-          <p class="step-sub">If you feel low or anxious, close the app and take a moment to be present.</p>
-          <label class="step-toggle"><input type="checkbox" data-step="3"><span>Try this week</span></label>
-        </div>
-      </li>
-    </ol>
-
-    <div class="sub">
-      <h3 style="font-weight: 700; font-size: 1.5rem;">A standing practice: your gratitude lei</h3>
-      <p class="lede">Who made your week better? Every mahalo adds a flower to your lei.</p>
-    </div>
-    <div class="lei-widget">
-      <div class="lei-wrap">
-        <svg class="lei-strand" viewBox="0 0 320 200" aria-hidden="true">
-          <ellipse cx="160" cy="100" rx="148" ry="88" fill="none" stroke="var(--mhm-b)" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
-        </svg>
-        <div class="lei-flowers" id="leiFlowers"></div>
-        <div class="lei-center" aria-hidden="true"><b id="leiCount">0</b><span>flowers on your lei</span></div>
-      </div>
-      <div class="lei-side">
-        <form id="leiForm" class="lei-form" novalidate>
-          <label class="sr-only" for="leiInput">Who made your week better?</label>
-          <input id="leiInput" type="text" maxlength="80" placeholder="My cousin drove me to practice" autocomplete="off">
-          <button type="submit" class="btn">Add a flower</button>
-        </form>
-        <p class="lei-error" id="leiError" role="alert" hidden>Write a note first</p>
-        <div class="lei-chips">
-          <button type="button" class="lei-chip">A friend who listened</button>
-          <button type="button" class="lei-chip">Someone who made me laugh</button>
-          <button type="button" class="lei-chip">A teacher who checked on me</button>
-          <button type="button" class="lei-chip">Family who showed up</button>
-        </div>
-        <p class="lei-caption" id="leiCaption">Hover or tap a flower to read its note.</p>
-        <div class="lei-actions">
-          <button type="button" id="leiSave" class="lei-link-btn">Save as image</button>
-          <button type="button" id="leiReset" class="lei-link-btn" hidden>Clear my lei</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="sub"><h3 style="font-weight: 700; font-size: 1.25rem;">Important reminders</h3></div>
-    <p class="mhm-pullquote">Social media isn't good or bad on its own — it's a tool. It can connect you to community and support, or quietly fuel comparison and anxiety, and the difference is almost always in how, and how much, you use it. If a platform starts making you feel worse, that's information, not something to push through.</p>
+    <div class="mhm-archive-grid" id="mhmArchiveGrid"></div>
   </div>
 </section>
 <!-- ============ END MENTAL HEALTH MONDAY ============ -->
@@ -863,11 +763,603 @@ footer p { color: var(--muted); font-size: .9rem; }
 })();
 
 (function () {
+  /* ---------- Mental Health Monday: weekly archive ----------
+     Each entry is one week. Adding a new week means adding one
+     object here (and a nav/eyebrow stays automatic) — no markup
+     elsewhere needs to change. Newest week goes first. */
+
+  function initGratitudeLei() {
+    var STORAGE_KEY = 'hooha-gratitude-lei-v1';
+    var form = document.getElementById('leiForm');
+    var input = document.getElementById('leiInput');
+    var errorEl = document.getElementById('leiError');
+    var flowersEl = document.getElementById('leiFlowers');
+    var countEl = document.getElementById('leiCount');
+    var captionEl = document.getElementById('leiCaption');
+    var resetBtn = document.getElementById('leiReset');
+    var saveBtn = document.getElementById('leiSave');
+    var chips = document.querySelectorAll('#monday .lei-chip');
+    if (!form || !input || !flowersEl || !countEl) return null;
+
+    var DEFAULT_CAPTION = 'Hover or tap a flower to read its note.';
+    var PALETTE = ['#d9487a', '#c2577e', '#ff7f6a', '#f4b942', '#e8799a'];
+    var FLOWER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<ellipse cx="12" cy="6" rx="5" ry="7"/>' +
+      '<ellipse cx="12" cy="6" rx="5" ry="7" transform="rotate(72 12 12)"/>' +
+      '<ellipse cx="12" cy="6" rx="5" ry="7" transform="rotate(144 12 12)"/>' +
+      '<ellipse cx="12" cy="6" rx="5" ry="7" transform="rotate(216 12 12)"/>' +
+      '<ellipse cx="12" cy="6" rx="5" ry="7" transform="rotate(288 12 12)"/>' +
+      '<circle cx="12" cy="12" r="2.6" fill="var(--sun)"/></svg>';
+
+    function load() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+    function save(notes) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); } catch (e) {}
+    }
+
+    var notes = load();
+
+    function flowerPosition(i, total) {
+      var slots = Math.max(total, 12);
+      var angle = (-90 + (i * 360 / slots)) * Math.PI / 180;
+      return { left: 50 + 46 * Math.cos(angle), top: 50 + 42 * Math.sin(angle) };
+    }
+
+    function showNote(note) { if (captionEl) captionEl.textContent = note; }
+    function resetCaption() { if (captionEl) captionEl.textContent = DEFAULT_CAPTION; }
+
+    function render() {
+      flowersEl.innerHTML = '';
+      notes.forEach(function (note, i) {
+        var pos = flowerPosition(i, notes.length);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lei-flower';
+        btn.style.left = pos.left + '%';
+        btn.style.top = pos.top + '%';
+        btn.style.setProperty('--fc', PALETTE[i % PALETTE.length]);
+        btn.setAttribute('aria-label', 'Flower: ' + note);
+        btn.innerHTML = FLOWER_SVG;
+        btn.addEventListener('mouseenter', function () { showNote(note); });
+        btn.addEventListener('focus', function () { showNote(note); });
+        btn.addEventListener('click', function () { showNote(note); });
+        btn.addEventListener('mouseleave', resetCaption);
+        btn.addEventListener('blur', resetCaption);
+        flowersEl.appendChild(btn);
+      });
+
+      countEl.textContent = String(notes.length);
+      if (resetBtn) resetBtn.hidden = notes.length === 0;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = (input.value || '').trim();
+      if (!val) {
+        if (errorEl) errorEl.hidden = false;
+        return;
+      }
+      if (errorEl) errorEl.hidden = true;
+      notes.push(val.slice(0, 80));
+      save(notes);
+      input.value = '';
+      render();
+      input.focus();
+    });
+
+    input.addEventListener('input', function () {
+      if (errorEl && !errorEl.hidden) errorEl.hidden = true;
+    });
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        input.value = chip.textContent;
+        if (errorEl) errorEl.hidden = true;
+        input.focus();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        if (notes.length === 0) return;
+        if (!window.confirm('Clear your gratitude lei? This removes all ' + notes.length + ' flowers and can’t be undone.')) return;
+        notes = [];
+        save(notes);
+        resetCaption();
+        render();
+      });
+    }
+
+    if (saveBtn) saveBtn.addEventListener('click', exportLeiAsPng);
+
+    function drawFlower(ctx, x, y, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      for (var p = 0; p < 5; p++) {
+        ctx.save();
+        ctx.rotate((p * 72) * Math.PI / 180);
+        ctx.beginPath();
+        ctx.ellipse(0, -7, 6, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#eeb24c';
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function exportLeiAsPng() {
+      var W = 640, H = 460;
+      var canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.fillStyle = '#fffbf2';
+      ctx.fillRect(0, 0, W, H);
+
+      var cx = W / 2, cy = H / 2 - 6, rx = W * 0.42, ry = H * 0.36;
+      ctx.save();
+      ctx.setLineDash([10, 9]);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#5f9d6e';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      notes.forEach(function (note, i) {
+        var pos = flowerPosition(i, notes.length);
+        var fx = cx + (rx * 2) * ((pos.left - 50) / 100);
+        var fy = cy + (ry * 2) * ((pos.top - 50) / 100);
+        drawFlower(ctx, fx, fy, PALETTE[i % PALETTE.length]);
+      });
+
+      ctx.fillStyle = '#c2577e';
+      ctx.font = '700 40px "Baloo 2", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(notes.length), cx, cy + 6);
+      ctx.fillStyle = '#8a7a62';
+      ctx.font = '600 15px "Quicksand", sans-serif';
+      ctx.fillText('flowers on your lei', cx, cy + 30);
+
+      var a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'gratitude-lei.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    resetCaption();
+    render();
+    return null;
+  }
+
+  function initNotificationStorm() {
+    var desktop = document.getElementById('nsDesktop');
+    var startScreen = document.getElementById('nsStart');
+    var endScreen = document.getElementById('nsEnd');
+    var startBtn = document.getElementById('nsStartBtn');
+    var playAgainBtn = document.getElementById('nsPlayAgain');
+    var offBtn = document.getElementById('nsOffBtn');
+    var statusEl = document.getElementById('nsStatus');
+    var endCopyEl = document.getElementById('nsEndCopy');
+    if (!desktop || !startBtn) return null;
+
+    var MESSAGES = [
+      '3 new likes on your post!',
+      'Kai posted a story for the first time in a while',
+      'You have 12 unread messages',
+      'Someone mentioned you in a comment',
+      'Your friends are hanging out without you',
+      'Trending: everyone is watching this',
+      'Don’t miss this! Ends in 1 hour',
+      'Leilani reacted to your photo',
+      'New video from a creator you follow',
+      'You were tagged in 4 photos',
+      'Your streak is about to end!',
+      'Someone viewed your profile',
+      'Live now: tap to join',
+      'You have a new follower',
+      'Remember this day? See your memories',
+      'Flash sale just for you'
+    ];
+
+    var popups = [];
+    var timers = [];
+    var msgIndex = 0;
+    var totalSpawned = 0, closedCount = 0, onScreen = 0;
+    var currentDelay = 1400;
+    var slowMode = false;
+    var startTime = 0;
+    var active = false;
+
+    function track(id) { timers.push(id); return id; }
+    function clearTimers() {
+      timers.forEach(function (id) { clearTimeout(id); });
+      timers = [];
+    }
+    function setStatus() {
+      statusEl.textContent = 'Closed: ' + closedCount + ' · On screen: ' + onScreen;
+    }
+    function updateOffButtonLabel() {
+      if (offBtn.hidden) return;
+      offBtn.textContent = onScreen >= 14 ? 'Too much? Turn off notifications' : 'Turn off notifications';
+    }
+
+    function closePopup(el) {
+      var idx = popups.indexOf(el);
+      if (idx === -1) return;
+      popups.splice(idx, 1);
+      el.remove();
+      onScreen = Math.max(0, onScreen - 1);
+      closedCount++;
+      setStatus();
+      updateOffButtonLabel();
+    }
+
+    function spawnPopup() {
+      if (!active) return;
+      var msg = MESSAGES[msgIndex % MESSAGES.length];
+      msgIndex++;
+      totalSpawned++;
+      onScreen++;
+
+      var el = document.createElement('div');
+      el.className = 'ns-popup';
+      var w = 190, h = 100;
+      var maxX = Math.max(0, desktop.clientWidth - w - 8);
+      var maxY = Math.max(0, desktop.clientHeight - h - 8);
+      el.style.left = Math.round(Math.random() * maxX) + 'px';
+      el.style.top = Math.round(Math.random() * maxY) + 'px';
+      el.innerHTML = '<div class="ns-popup-bar"><span>notification</span><span class="ns-popup-controls"><span class="ns-popup-min" aria-hidden="true">_</span><button type="button" class="ns-popup-close" aria-label="Close notification">×</button></span></div><div class="ns-popup-body"></div>';
+      el.querySelector('.ns-popup-body').textContent = msg;
+      desktop.appendChild(el);
+      popups.push(el);
+      el.querySelector('.ns-popup-close').addEventListener('click', function () { closePopup(el); });
+
+      if (onScreen >= 14) slowMode = true;
+      setStatus();
+      updateOffButtonLabel();
+
+      if (active) {
+        var delay = slowMode ? 600 : currentDelay;
+        track(setTimeout(spawnPopup, delay));
+        if (!slowMode) currentDelay = Math.max(280, currentDelay * 0.9);
+      }
+    }
+
+    function startGame() {
+      active = true;
+      startTime = Date.now();
+      totalSpawned = 0; closedCount = 0; onScreen = 0; msgIndex = 0; currentDelay = 1400; slowMode = false;
+      startScreen.hidden = true;
+      endScreen.hidden = true;
+      offBtn.hidden = true;
+      offBtn.textContent = 'Turn off notifications';
+      setStatus();
+      track(setTimeout(spawnPopup, 1400));
+      track(setTimeout(function () {
+        offBtn.hidden = false;
+        updateOffButtonLabel();
+      }, 6000));
+    }
+
+    function endGame() {
+      if (!active) return;
+      active = false;
+      clearTimers();
+      popups.forEach(function (el) { el.remove(); });
+      popups = [];
+      onScreen = 0;
+      offBtn.hidden = true;
+      var seconds = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+      endCopyEl.textContent = 'You got ' + totalSpawned + ' notification' + (totalSpawned === 1 ? '' : 's') +
+        ' in ' + seconds + ' second' + (seconds === 1 ? '' : 's') + ' and closed ' + closedCount +
+        '. None of them were urgent. Apps are designed to pull you back in, and every buzz is a little tug on your attention.';
+      endScreen.hidden = false;
+      setStatus();
+    }
+
+    startBtn.addEventListener('click', startGame);
+    offBtn.addEventListener('click', endGame);
+    playAgainBtn.addEventListener('click', function () {
+      endScreen.hidden = true;
+      startGame();
+    });
+
+    setStatus();
+
+    return function cleanup() {
+      active = false;
+      clearTimers();
+    };
+  }
+
+  function wireGenericMhmWidgets() {
+    document.querySelectorAll('#monday .flip-card-inner').forEach(function (card) {
+      var label = card.getAttribute('data-label') || '';
+      card.addEventListener('click', function () {
+        var flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+        card.setAttribute('aria-label', flipped
+          ? label + ' — showing example. Press to flip back.'
+          : label + ' — press to see an example.');
+      });
+    });
+
+    var list = document.getElementById('stepTimeline');
+    if (!list) return;
+    var STORAGE_KEY = list.getAttribute('data-storage-key') || 'mhm-steps';
+    var boxes = list.querySelectorAll('input[type="checkbox"]');
+
+    function load() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        var parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) { return {}; }
+    }
+    function save(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    var state = load();
+
+    boxes.forEach(function (box) {
+      var key = box.getAttribute('data-step');
+      var item = box.closest('.step-timeline-item');
+      if (state[key]) {
+        box.checked = true;
+        if (item) item.classList.add('is-done');
+      }
+      box.addEventListener('change', function () {
+        state[key] = box.checked;
+        save(state);
+        if (item) item.classList.toggle('is-done', box.checked);
+      });
+    });
+  }
+
+  var MHM_WEEKS = [
+    {
+      slug: 'social-media',
+      longDate: 'Monday, November 30, 2026',
+      dateLabel: 'Nov 30',
+      titlePrefix: 'The Effects of',
+      accent: 'Social Media',
+      summary: 'The good, the bad, and how to use social media mindfully.',
+      theme: { a: '#3f7ea6', aText: '#1f5a80', b: '#5f9d6e', tint: '#eef5fa', stripe: 'rgba(63,126,166,.12)' },
+      corner: '<g transform="translate(58 58)" stroke="var(--mhm-a)" stroke-width="4" stroke-linecap="round" fill="none"><path d="M0 -38 L0 38 M-32.9 -19 L32.9 19 M-32.9 19 L32.9 -19"/><g stroke="var(--mhm-b)" stroke-width="3"><path d="M0 -38 l-9 9 M0 -38 l9 9 M0 38 l-9 -9 M0 38 l9 -9"/><path d="M-32.9 -19 l-2 12 M-32.9 -19 l12 3 M32.9 19 l2 -12 M32.9 19 l-12 -3"/><path d="M-32.9 19 l12 -3 M-32.9 19 l-2 -12 M32.9 -19 l-12 3 M32.9 -19 l2 12"/></g></g><circle cx="112" cy="38" r="3" style="fill:var(--mhm-a)" opacity=".55"/><circle cx="124" cy="52" r="2.4" style="fill:var(--mhm-b)" opacity=".5"/><circle cx="30" cy="112" r="2.4" style="fill:var(--mhm-b)" opacity=".45"/><circle cx="20" cy="128" r="2" style="fill:var(--mhm-a)" opacity=".4"/>',
+      html:
+        '<p class="def">Social media is any digital platform that lets people create profiles, build communities, and express themselves. It can be a confusing world to navigate — a helpful, enjoyable refuge one moment, and a trigger for unhealthy mental health habits the next.</p>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">What counts as social media?</h3></div>' +
+        '<div class="why-grid">' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span><span class="why-label">Instagram</span><p>Sharing photos and stories.</p></div>' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l6 3-6 3z"/></svg></span><span class="why-label">YouTube</span><p>Watching and creating videos.</p></div>' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="why-label">TikTok</span><p>Short clips and trends.</p></div>' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="why-label">Snapchat</span><p>Quick chats and disappearing posts.</p></div>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">Does it help or hurt mental health?</h3></div>' +
+        '<div class="rel-compare">' +
+          '<div class="rel-col good"><h4>It can help by…</h4><ul>' +
+            '<li>Improving your sense of belonging</li>' +
+            '<li>Encouraging meaningful connections with others</li>' +
+            '<li>Helping you discover your own identity</li>' +
+            '<li>Offering resources and support when you need them</li>' +
+            '<li>Providing stress relief and enjoyment</li>' +
+          '</ul></div>' +
+          '<div class="rel-col bad"><h4>It can hurt by…</h4><ul>' +
+            '<li>Encouraging social and body image comparison</li>' +
+            '<li>Lowering self-esteem</li>' +
+            '<li>Fueling FOMO and compulsive checking</li>' +
+            '<li>Overloading your brain\'s dopamine pathways</li>' +
+            '<li>Enabling cyberbullying</li>' +
+          '</ul></div>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">Using social media mindfully</h3><p class="lede">Check off the ones you\'ll try this week — it\'s saved right here in your browser.</p></div>' +
+        '<ol class="step-timeline" id="stepTimeline" data-storage-key="mhm-2026-11-30-steps">' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">1</span><div class="step-body"><p class="step-title">Set boundaries for yourself</p><p class="step-sub">Stay away from accounts that bully, compare, or put others down.</p><label class="step-toggle"><input type="checkbox" data-step="1"><span>Try this week</span></label></div></li>' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">2</span><div class="step-body"><p class="step-title">Remember what you see is a snapshot</p><p class="step-sub">Not someone\'s full, unfiltered reality.</p><label class="step-toggle"><input type="checkbox" data-step="2"><span>Try this week</span></label></div></li>' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">3</span><div class="step-body"><p class="step-title">Check in with your mood</p><p class="step-sub">If you feel low or anxious, close the app and take a moment to be present.</p><label class="step-toggle"><input type="checkbox" data-step="3"><span>Try this week</span></label></div></li>' +
+        '</ol>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">Can you keep up?</h3></div>' +
+        '<div class="ns-wrap">' +
+          '<div class="ns-desktop" id="nsDesktop">' +
+            '<div class="ns-screen ns-start" id="nsStart">' +
+              '<svg class="ns-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>' +
+              '<p class="ns-exe">notification_storm.exe</p>' +
+              '<p class="ns-desc">Close every notification before your screen fills up. How hard can it be?</p>' +
+              '<button type="button" class="ns-btn" id="nsStartBtn">Start</button>' +
+            '</div>' +
+            '<div class="ns-screen ns-end" id="nsEnd" hidden>' +
+              '<svg class="ns-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 3A6 6 0 0 1 18 8c0 4 1.5 6 2 7H5"/><path d="M9 17v1a3 3 0 0 0 5.3 1.9"/><line x1="2" y1="2" x2="22" y2="22"/></svg>' +
+              '<p class="ns-exe">Ahh. Quiet.</p>' +
+              '<p class="ns-desc" id="nsEndCopy"></p>' +
+              '<p class="ns-desc ns-tip">Try this: turn off notifications for every app except messages from real people.</p>' +
+              '<button type="button" class="ns-btn" id="nsPlayAgain">Play again</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ns-controls">' +
+            '<p class="ns-status" id="nsStatus" aria-live="polite">Closed: 0 · On screen: 0</p>' +
+            '<button type="button" class="ns-off-btn" id="nsOffBtn" hidden>Turn off notifications</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.25rem;">Important reminders</h3></div>' +
+        '<p class="mhm-pullquote">Social media isn\'t good or bad on its own — it\'s a tool. It can connect you to community and support, or quietly fuel comparison and anxiety, and the difference is almost always in how, and how much, you use it. If a platform starts making you feel worse, that\'s information, not something to push through.</p>',
+      init: initNotificationStorm
+    },
+    {
+      slug: 'relationships',
+      longDate: 'Monday, November 23, 2026',
+      dateLabel: 'Nov 23',
+      titlePrefix: 'The Importance of',
+      accent: 'Relationships',
+      summary: 'Why connection matters and how to build healthier relationships.',
+      theme: { a: '#c2577e', aText: '#a8426a', b: '#5f9d6e', tint: '#fdf1f4', stripe: 'rgba(226,120,145,.14)' },
+      corner: '<path d="M46 46c-10-16-30-20-40-10 10 8 14 22 24 28z" style="fill:var(--mhm-b)" opacity=".85"/><path d="M54 44c-2-18-18-28-30-22 10 10 12 26 20 34z" style="fill:var(--mhm-b)" opacity=".65"/><path d="M40 48c-24 0-36 24-26 46 9 20 34 20 46 2 11-17 4-40-20-48z" style="fill:var(--mhm-a)"/><circle cx="26" cy="68" r="2.2" style="fill:#ffe3ea"/><circle cx="40" cy="62" r="2.2" style="fill:#ffe3ea"/><circle cx="52" cy="70" r="2.2" style="fill:#ffe3ea"/><circle cx="30" cy="82" r="2.2" style="fill:#ffe3ea"/><circle cx="46" cy="86" r="2.2" style="fill:#ffe3ea"/><circle cx="36" cy="96" r="2.2" style="fill:#ffe3ea"/><g transform="translate(112 112)"><circle cx="-7" cy="-7" r="7" style="fill:#fff" opacity=".92"/><circle cx="7" cy="-7" r="7" style="fill:#fff" opacity=".92"/><circle cx="-7" cy="7" r="7" style="fill:#fff" opacity=".92"/><circle cx="7" cy="7" r="7" style="fill:#fff" opacity=".92"/><circle cx="0" cy="0" r="6" style="fill:var(--sun)"/></g><circle cx="118" cy="40" r="4" style="fill:var(--mhm-b)" opacity=".6"/><circle cx="130" cy="54" r="3" style="fill:var(--mhm-a)" opacity=".5"/>',
+      html:
+        '<p class="def">Relationships are very important to our mental health because we naturally need connection, support, and a sense of belonging. The people we surround ourselves with can influence how we think, feel, behave, and view ourselves.</p>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">Why are they important?</h3></div>' +
+        '<div class="why-grid">' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="why-label">Emotional support</span><p>Feeling understood when things get hard.</p></div>' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5"/><path d="M14.3 14.3c2 .3 3.7 2 3.7 4.2"/></svg></span><span class="why-label">Sense of belonging</span><p>Feeling accepted, valued, and less alone.</p></div>' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/><path d="M2 10c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/></svg></span><span class="why-label">Stress relief</span><p>Talking it out makes problems feel lighter.</p></div>' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><span class="why-label">Personal growth</span><p>Building empathy, patience, and communication.</p></div>' +
+          '<div class="why-item"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 14.6 8.6 21.8 9.1 16.3 13.8 18 20.8 12 16.9 6 20.8 7.7 13.8 2.2 9.1 9.4 8.6"/></svg></span><span class="why-label">Self-esteem</span><p>A reminder of our own worth.</p></div>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">How do relationships affect mental health?</h3></div>' +
+        '<div class="rel-compare">' +
+          '<div class="rel-col good"><h4>Positive relationships…</h4><ul>' +
+            '<li>Increase feelings of happiness and security</li>' +
+            '<li>Provide encouragement and reassurance</li>' +
+            '<li>Help reduce feelings of loneliness</li>' +
+            '<li>Create a safe space to express emotions</li>' +
+          '</ul></div>' +
+          '<div class="rel-col bad"><h4>Negative relationships…</h4><ul>' +
+            '<li>Can contribute to stress and anxiety</li>' +
+            '<li>May lower self-esteem and confidence</li>' +
+            '<li>Can create feelings of insecurity or loneliness</li>' +
+            '<li>May make it difficult to express yourself freely</li>' +
+          '</ul></div>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">What makes a relationship healthy?</h3><p class="lede">Tap a card to see what it actually sounds like.</p></div>' +
+        '<div class="flip-grid">' +
+          '<div class="flip-card"><button type="button" class="flip-card-inner" data-label="Trust" aria-pressed="false" aria-label="Trust — press to see an example."><span class="flip-face flip-front"><span class="tag">Trust</span><p>Feeling comfortable being yourself.</p></span><span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“I can be myself around you without pretending.”</p></span></button></div>' +
+          '<div class="flip-card"><button type="button" class="flip-card-inner" data-label="Communication" aria-pressed="false" aria-label="Communication — press to see an example."><span class="flip-face flip-front"><span class="tag">Communication</span><p>Being able to express your thoughts and feelings openly.</p></span><span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“Hey, that comment bothered me. Can we talk about it?”</p></span></button></div>' +
+          '<div class="flip-card"><button type="button" class="flip-card-inner" data-label="Respect" aria-pressed="false" aria-label="Respect — press to see an example."><span class="flip-face flip-front"><span class="tag">Respect</span><p>Acknowledging feelings, boundaries, and differences.</p></span><span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“I see it differently, but I get why you feel that way.”</p></span></button></div>' +
+          '<div class="flip-card"><button type="button" class="flip-card-inner" data-label="Support" aria-pressed="false" aria-label="Support — press to see an example."><span class="flip-face flip-front"><span class="tag">Support</span><p>Encouraging one another through good and hard times.</p></span><span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“You\'ve got this. Want me to come with you?”</p></span></button></div>' +
+          '<div class="flip-card"><button type="button" class="flip-card-inner" data-label="Boundaries" aria-pressed="false" aria-label="Boundaries — press to see an example."><span class="flip-face flip-front"><span class="tag">Boundaries</span><p>Understanding and respecting limits.</p></span><span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“I can\'t talk tonight, but can we catch up tomorrow?”</p></span></button></div>' +
+          '<div class="flip-card"><button type="button" class="flip-card-inner" data-label="Reciprocity" aria-pressed="false" aria-label="Reciprocity — press to see an example."><span class="flip-face flip-front"><span class="tag">Reciprocity</span><p>All people making an effort to maintain the relationship.</p></span><span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“You always check on me. How are <em>you</em> doing?”</p></span></button></div>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">How can we build stronger relationships?</h3><p class="lede">Check off the ones you\'ll try this week — it\'s saved right here in your browser.</p></div>' +
+        '<ol class="step-timeline" id="stepTimeline" data-storage-key="mhm-2026-11-23-steps">' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">1</span><div class="step-body"><p class="step-title">Practice active listening</p><p class="step-sub">Instead of just waiting for your turn to speak.</p><label class="step-toggle"><input type="checkbox" data-step="1"><span>Try this week</span></label></div></li>' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">2</span><div class="step-body"><p class="step-title">Check in on friends and family</p><label class="step-toggle"><input type="checkbox" data-step="2"><span>Try this week</span></label></div></li>' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">3</span><div class="step-body"><p class="step-title">Communicate your feelings honestly</p><label class="step-toggle"><input type="checkbox" data-step="3"><span>Try this week</span></label></div></li>' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">4</span><div class="step-body"><p class="step-title">Make time for those who matter to you</p><label class="step-toggle"><input type="checkbox" data-step="4"><span>Try this week</span></label></div></li>' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">5</span><div class="step-body"><p class="step-title">Respect other people\'s boundaries</p><p class="step-sub">And their perspectives.</p><label class="step-toggle"><input type="checkbox" data-step="5"><span>Try this week</span></label></div></li>' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">6</span><div class="step-body"><p class="step-title">Show appreciation</p><p class="step-sub">Through small acts of kindness.</p><label class="step-toggle"><input type="checkbox" data-step="6"><span>Try this week</span></label></div></li>' +
+          '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">7</span><div class="step-body"><p class="step-title">Be willing to apologize, forgive, and learn</p><p class="step-sub">From misunderstandings.</p><label class="step-toggle"><input type="checkbox" data-step="7"><span>Try this week</span></label></div></li>' +
+        '</ol>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">Your gratitude lei</h3><p class="lede">Who made your week better? Every mahalo adds a flower to your lei.</p></div>' +
+        '<div class="lei-widget">' +
+          '<div class="lei-wrap">' +
+            '<svg class="lei-strand" viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="100" rx="148" ry="88" fill="none" stroke="var(--mhm-b)" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/></svg>' +
+            '<div class="lei-flowers" id="leiFlowers"></div>' +
+            '<div class="lei-center" aria-hidden="true"><b id="leiCount">0</b><span>flowers on your lei</span></div>' +
+          '</div>' +
+          '<div class="lei-side">' +
+            '<form id="leiForm" class="lei-form" novalidate>' +
+              '<label class="sr-only" for="leiInput">Who made your week better?</label>' +
+              '<input id="leiInput" type="text" maxlength="80" placeholder="My cousin drove me to practice" autocomplete="off">' +
+              '<button type="submit" class="btn">Add a flower</button>' +
+            '</form>' +
+            '<p class="lei-error" id="leiError" role="alert" hidden>Write a note first</p>' +
+            '<div class="lei-chips">' +
+              '<button type="button" class="lei-chip">A friend who listened</button>' +
+              '<button type="button" class="lei-chip">Someone who made me laugh</button>' +
+              '<button type="button" class="lei-chip">A teacher who checked on me</button>' +
+              '<button type="button" class="lei-chip">Family who showed up</button>' +
+            '</div>' +
+            '<p class="lei-caption" id="leiCaption">Hover or tap a flower to read its note.</p>' +
+            '<div class="lei-actions">' +
+              '<button type="button" id="leiSave" class="lei-link-btn">Save as image</button>' +
+              '<button type="button" id="leiReset" class="lei-link-btn" hidden>Clear my lei</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.25rem;">Important reminders</h3></div>' +
+        '<p class="mhm-pullquote">You do not need hundreds of friends to feel connected — a few relationships can make a difference. Asking for support is a sign of self-awareness, not weakness. It\'s okay to outgrow certain relationships. Healthy relationships should let you feel respected and accepted. And you can care about someone while still establishing boundaries.</p>',
+      init: initGratitudeLei
+    }
+  ];
+
+  var mondayEl = document.getElementById('monday');
+  var currentCleanup = null;
+
+  function findWeek(slug) {
+    for (var i = 0; i < MHM_WEEKS.length; i++) if (MHM_WEEKS[i].slug === slug) return MHM_WEEKS[i];
+    return null;
+  }
+
+  function renderArchiveGrid(currentSlug) {
+    var section = document.getElementById('mhmArchiveSection');
+    var grid = document.getElementById('mhmArchiveGrid');
+    var others = MHM_WEEKS.filter(function (w) { return w.slug !== currentSlug; });
+    if (!others.length) {
+      section.hidden = true;
+      grid.hidden = true;
+      grid.innerHTML = '';
+      return;
+    }
+    section.hidden = false;
+    grid.hidden = false;
+    grid.innerHTML = others.map(function (w) {
+      return '<a class="mhm-archive-card sticker" href="#monday/' + w.slug + '">' +
+        '<span class="week mini" aria-hidden="true"><small>Week of</small><b>' + w.dateLabel + '</b></span>' +
+        '<h4>' + w.titlePrefix + ' <em>' + w.accent + '</em></h4>' +
+        '<p>' + w.summary + '</p></a>';
+    }).join('');
+  }
+
+  function renderWeek(slug) {
+    if (typeof currentCleanup === 'function') { try { currentCleanup(); } catch (e) {} }
+    currentCleanup = null;
+
+    var latest = MHM_WEEKS[0];
+    var week = (slug && findWeek(slug)) || latest;
+    var isLatest = week.slug === latest.slug;
+
+    mondayEl.style.setProperty('--mhm-a', week.theme.a);
+    mondayEl.style.setProperty('--mhm-a-text', week.theme.aText);
+    mondayEl.style.setProperty('--mhm-b', week.theme.b);
+    mondayEl.style.setProperty('--mhm-tint', week.theme.tint);
+    mondayEl.style.setProperty('--mhm-stripe', week.theme.stripe);
+
+    document.getElementById('mhmCornerTL').innerHTML = week.corner;
+    document.getElementById('mhmCornerTR').innerHTML = week.corner;
+    document.getElementById('mhmBanner').hidden = isLatest;
+    document.getElementById('mhmEyebrow').textContent = isLatest ? 'Mental Health Monday · This week' : 'Mental Health Monday';
+    document.getElementById('mhmTitle').innerHTML = week.titlePrefix + ' <em>' + week.accent + '</em>';
+    document.getElementById('mhmWeekBadge').setAttribute('aria-label', 'Week of ' + week.longDate);
+    document.getElementById('mhmWeekLabel').textContent = week.dateLabel;
+    document.getElementById('mhmBody').innerHTML = week.html;
+
+    wireGenericMhmWidgets();
+    if (typeof week.init === 'function') currentCleanup = week.init();
+    renderArchiveGrid(week.slug);
+  }
+
+  var MONDAY_RE = /^monday(?:\/(.+))?$/;
+
   var homeEls = document.querySelectorAll('.home-view');
   var subPages = ['about', 'events'];
+  var didInitialRender = false;
   function syncRoute() {
     var hash = window.location.hash.replace('#', '');
+    var mondayMatch = MONDAY_RE.exec(hash);
+    if (mondayMatch) {
+      renderWeek(mondayMatch[1] || null);
+      didInitialRender = true;
+      hash = 'monday';
+    } else if (!didInitialRender) {
+      renderWeek(null);
+      didInitialRender = true;
+    }
     var isSubPage = subPages.indexOf(hash) !== -1;
+    if (isSubPage && typeof currentCleanup === 'function') {
+      try { currentCleanup(); } catch (e) {}
+      currentCleanup = null;
+    }
     for (var i = 0; i < homeEls.length; i++) homeEls[i].hidden = isSubPage;
     for (var p = 0; p < subPages.length; p++) {
       document.getElementById(subPages[p]).hidden = hash !== subPages[p];
@@ -882,228 +1374,6 @@ footer p { color: var(--muted); font-size: .9rem; }
   }
   window.addEventListener('hashchange', syncRoute);
   syncRoute();
-})();
-
-(function () {
-  var STORAGE_KEY = 'hooha-gratitude-lei-v1';
-  var form = document.getElementById('leiForm');
-  var input = document.getElementById('leiInput');
-  var errorEl = document.getElementById('leiError');
-  var flowersEl = document.getElementById('leiFlowers');
-  var countEl = document.getElementById('leiCount');
-  var captionEl = document.getElementById('leiCaption');
-  var resetBtn = document.getElementById('leiReset');
-  var saveBtn = document.getElementById('leiSave');
-  var chips = document.querySelectorAll('#monday .lei-chip');
-  if (!form || !input || !flowersEl || !countEl) return;
-
-  var DEFAULT_CAPTION = 'Hover or tap a flower to read its note.';
-  var PALETTE = ['#d9487a', '#c2577e', '#ff7f6a', '#f4b942', '#e8799a'];
-  var FLOWER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-    '<ellipse cx="12" cy="6" rx="5" ry="7"/>' +
-    '<ellipse cx="12" cy="6" rx="5" ry="7" transform="rotate(72 12 12)"/>' +
-    '<ellipse cx="12" cy="6" rx="5" ry="7" transform="rotate(144 12 12)"/>' +
-    '<ellipse cx="12" cy="6" rx="5" ry="7" transform="rotate(216 12 12)"/>' +
-    '<ellipse cx="12" cy="6" rx="5" ry="7" transform="rotate(288 12 12)"/>' +
-    '<circle cx="12" cy="12" r="2.6" fill="var(--sun)"/></svg>';
-
-  function load() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      var parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) { return []; }
-  }
-  function save(notes) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); } catch (e) {}
-  }
-
-  var notes = load();
-
-  function flowerPosition(i, total) {
-    var slots = Math.max(total, 12);
-    var angle = (-90 + (i * 360 / slots)) * Math.PI / 180;
-    return { left: 50 + 46 * Math.cos(angle), top: 50 + 42 * Math.sin(angle) };
-  }
-
-  function showNote(note) { if (captionEl) captionEl.textContent = note; }
-  function resetCaption() { if (captionEl) captionEl.textContent = DEFAULT_CAPTION; }
-
-  function render() {
-    flowersEl.innerHTML = '';
-    notes.forEach(function (note, i) {
-      var pos = flowerPosition(i, notes.length);
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'lei-flower';
-      btn.style.left = pos.left + '%';
-      btn.style.top = pos.top + '%';
-      btn.style.setProperty('--fc', PALETTE[i % PALETTE.length]);
-      btn.setAttribute('aria-label', 'Flower: ' + note);
-      btn.innerHTML = FLOWER_SVG;
-      btn.addEventListener('mouseenter', function () { showNote(note); });
-      btn.addEventListener('focus', function () { showNote(note); });
-      btn.addEventListener('click', function () { showNote(note); });
-      btn.addEventListener('mouseleave', resetCaption);
-      btn.addEventListener('blur', resetCaption);
-      flowersEl.appendChild(btn);
-    });
-
-    countEl.textContent = String(notes.length);
-    if (resetBtn) resetBtn.hidden = notes.length === 0;
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var val = (input.value || '').trim();
-    if (!val) {
-      if (errorEl) errorEl.hidden = false;
-      return;
-    }
-    if (errorEl) errorEl.hidden = true;
-    notes.push(val.slice(0, 80));
-    save(notes);
-    input.value = '';
-    render();
-    input.focus();
-  });
-
-  input.addEventListener('input', function () {
-    if (errorEl && !errorEl.hidden) errorEl.hidden = true;
-  });
-
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      input.value = chip.textContent;
-      if (errorEl) errorEl.hidden = true;
-      input.focus();
-    });
-  });
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', function () {
-      if (notes.length === 0) return;
-      if (!window.confirm('Clear your gratitude lei? This removes all ' + notes.length + ' flowers and can’t be undone.')) return;
-      notes = [];
-      save(notes);
-      resetCaption();
-      render();
-    });
-  }
-
-  if (saveBtn) saveBtn.addEventListener('click', exportLeiAsPng);
-
-  function drawFlower(ctx, x, y, color) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.fillStyle = color;
-    for (var p = 0; p < 5; p++) {
-      ctx.save();
-      ctx.rotate((p * 72) * Math.PI / 180);
-      ctx.beginPath();
-      ctx.ellipse(0, -7, 6, 8, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-    ctx.fillStyle = '#eeb24c';
-    ctx.beginPath();
-    ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function exportLeiAsPng() {
-    var W = 640, H = 460;
-    var canvas = document.createElement('canvas');
-    canvas.width = W; canvas.height = H;
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.fillStyle = '#fffbf2';
-    ctx.fillRect(0, 0, W, H);
-
-    var cx = W / 2, cy = H / 2 - 6, rx = W * 0.42, ry = H * 0.36;
-    ctx.save();
-    ctx.setLineDash([10, 9]);
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = '#5f9d6e';
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-
-    notes.forEach(function (note, i) {
-      var pos = flowerPosition(i, notes.length);
-      var fx = cx + (rx * 2) * ((pos.left - 50) / 100);
-      var fy = cy + (ry * 2) * ((pos.top - 50) / 100);
-      drawFlower(ctx, fx, fy, PALETTE[i % PALETTE.length]);
-    });
-
-    ctx.fillStyle = '#c2577e';
-    ctx.font = '700 40px "Baloo 2", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(String(notes.length), cx, cy + 6);
-    ctx.fillStyle = '#8a7a62';
-    ctx.font = '600 15px "Quicksand", sans-serif';
-    ctx.fillText('flowers on your lei', cx, cy + 30);
-
-    var a = document.createElement('a');
-    a.href = canvas.toDataURL('image/png');
-    a.download = 'gratitude-lei.png';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
-
-  resetCaption();
-  render();
-})();
-
-(function () {
-  var cards = document.querySelectorAll('#monday .flip-card-inner');
-  cards.forEach(function (card) {
-    var label = card.getAttribute('data-label') || '';
-    card.addEventListener('click', function () {
-      var flipped = card.classList.toggle('is-flipped');
-      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-      card.setAttribute('aria-label', flipped
-        ? label + ' — showing example. Press to flip back.'
-        : label + ' — press to see an example.');
-    });
-  });
-})();
-
-(function () {
-  var list = document.getElementById('stepTimeline');
-  if (!list) return;
-  var STORAGE_KEY = list.getAttribute('data-storage-key') || 'mhm-steps';
-  var boxes = list.querySelectorAll('input[type="checkbox"]');
-
-  function load() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      var parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === 'object' ? parsed : {};
-    } catch (e) { return {}; }
-  }
-  function save(state) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
-
-  var state = load();
-
-  boxes.forEach(function (box) {
-    var key = box.getAttribute('data-step');
-    var item = box.closest('.step-timeline-item');
-    if (state[key]) {
-      box.checked = true;
-      if (item) item.classList.add('is-done');
-    }
-    box.addEventListener('change', function () {
-      state[key] = box.checked;
-      save(state);
-      if (item) item.classList.toggle('is-done', box.checked);
-    });
-  });
 })();
 </script>
 

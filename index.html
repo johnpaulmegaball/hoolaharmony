@@ -152,15 +152,16 @@ td.yes { color: var(--turtle); font-weight: 600; }
 .script .say { font-family: var(--script); font-size: 1.4rem; color: var(--hibiscus); }
 .source { margin-top: 28px; font-size: .85rem; color: var(--muted); }
 
-/* Mental Health Monday — this week's theme (the importance of
-   relationships): strawberry-pink stripes and mauve accents, matching
-   this week's Instagram graphic */
+/* Mental Health Monday — this week's theme (the effects of social
+   media): frosty winter blue + pine green, matching this week's
+   Instagram graphic */
 #monday {
-  --mhm-a: #c2577e;
-  --mhm-a-text: #a8426a;
+  --mhm-a: #3f7ea6;
+  --mhm-a-text: #1f5a80;
   --mhm-b: #5f9d6e;
-  background-color: #fdf1f4;
-  background-image: repeating-linear-gradient(90deg, rgba(226,120,145,.14) 0 16px, transparent 16px 32px);
+  --mhm-tint: #eef5fa;
+  background-color: #eef5fa;
+  background-image: repeating-linear-gradient(90deg, rgba(63,126,166,.12) 0 16px, transparent 16px 32px);
   border-block-color: var(--mhm-a);
 }
 #monday .pin { color: var(--mhm-a); }
@@ -263,7 +264,7 @@ td.yes { color: var(--turtle); font-weight: 600; }
 @media (max-width: 640px) { #monday .lei-widget { grid-template-columns: 1fr; } #monday .lei-form { justify-content: center; } #monday .lei-chips { justify-content: center; } #monday .lei-actions { justify-content: center; } }
 
 /* Important reminders: a pull-quote instead of a second dashed box */
-#monday .mhm-pullquote { margin-top: 12px; padding: 22px 26px 22px 30px; border-left: 6px solid var(--mhm-a); background: var(--pink-soft); border-radius: 4px 16px 16px 4px; position: relative; font-size: 1.05rem; color: var(--fg); }
+#monday .mhm-pullquote { margin-top: 12px; padding: 22px 26px 22px 30px; border-left: 6px solid var(--mhm-a); background: var(--mhm-tint, var(--pink-soft)); border-radius: 4px 16px 16px 4px; position: relative; font-size: 1.05rem; color: var(--fg); }
 #monday .mhm-pullquote::before { content: "✿"; position: absolute; top: -14px; left: -14px; width: 30px; height: 30px; border-radius: 50%; background: var(--mhm-a-text); color: #fff; display: grid; place-items: center; font-size: .95rem; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
 
 /* Members: taped-up profile cards */
@@ -415,210 +416,123 @@ footer p { color: var(--muted); font-size: .9rem; }
 <section class="mhm home-view" id="monday" style="margin-top: clamp(48px, 8vw, 88px);">
   <span class="pin" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1Z"/></svg></span>
   <svg class="mhm-corner tl" viewBox="0 0 160 160" aria-hidden="true">
-    <path d="M46 46c-10-16-30-20-40-10 10 8 14 22 24 28z" style="fill:var(--mhm-b)" opacity=".85"/>
-    <path d="M54 44c-2-18-18-28-30-22 10 10 12 26 20 34z" style="fill:var(--mhm-b)" opacity=".65"/>
-    <path d="M40 48c-24 0-36 24-26 46 9 20 34 20 46 2 11-17 4-40-20-48z" style="fill:var(--mhm-a)"/>
-    <circle cx="26" cy="68" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="40" cy="62" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="52" cy="70" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="30" cy="82" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="46" cy="86" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="36" cy="96" r="2.2" style="fill:#ffe3ea"/>
-    <g transform="translate(112 112)">
-      <circle cx="-7" cy="-7" r="7" style="fill:#fff" opacity=".92"/>
-      <circle cx="7" cy="-7" r="7" style="fill:#fff" opacity=".92"/>
-      <circle cx="-7" cy="7" r="7" style="fill:#fff" opacity=".92"/>
-      <circle cx="7" cy="7" r="7" style="fill:#fff" opacity=".92"/>
-      <circle cx="0" cy="0" r="6" style="fill:var(--sun)"/>
+    <g transform="translate(58 58)" stroke="var(--mhm-a)" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M0 -38 L0 38 M-32.9 -19 L32.9 19 M-32.9 19 L32.9 -19"/>
+      <g stroke="var(--mhm-b)" stroke-width="3">
+        <path d="M0 -38 l-9 9 M0 -38 l9 9 M0 38 l-9 -9 M0 38 l9 -9"/>
+        <path d="M-32.9 -19 l-2 12 M-32.9 -19 l12 3 M32.9 19 l2 -12 M32.9 19 l-12 -3"/>
+        <path d="M-32.9 19 l12 -3 M-32.9 19 l-2 -12 M32.9 -19 l-12 3 M32.9 -19 l2 12"/>
+      </g>
     </g>
-    <circle cx="118" cy="40" r="4" style="fill:var(--mhm-b)" opacity=".6"/>
-    <circle cx="130" cy="54" r="3" style="fill:var(--mhm-a)" opacity=".5"/>
+    <circle cx="112" cy="38" r="3" style="fill:var(--mhm-a)" opacity=".55"/>
+    <circle cx="124" cy="52" r="2.4" style="fill:var(--mhm-b)" opacity=".5"/>
+    <circle cx="30" cy="112" r="2.4" style="fill:var(--mhm-b)" opacity=".45"/>
+    <circle cx="20" cy="128" r="2" style="fill:var(--mhm-a)" opacity=".4"/>
   </svg>
   <svg class="mhm-corner tr" viewBox="0 0 160 160" aria-hidden="true">
-    <path d="M46 46c-10-16-30-20-40-10 10 8 14 22 24 28z" style="fill:var(--mhm-b)" opacity=".85"/>
-    <path d="M54 44c-2-18-18-28-30-22 10 10 12 26 20 34z" style="fill:var(--mhm-b)" opacity=".65"/>
-    <path d="M40 48c-24 0-36 24-26 46 9 20 34 20 46 2 11-17 4-40-20-48z" style="fill:var(--mhm-a)"/>
-    <circle cx="26" cy="68" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="40" cy="62" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="52" cy="70" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="30" cy="82" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="46" cy="86" r="2.2" style="fill:#ffe3ea"/>
-    <circle cx="36" cy="96" r="2.2" style="fill:#ffe3ea"/>
-    <g transform="translate(112 112)">
-      <circle cx="-7" cy="-7" r="7" style="fill:#fff" opacity=".92"/>
-      <circle cx="7" cy="-7" r="7" style="fill:#fff" opacity=".92"/>
-      <circle cx="-7" cy="7" r="7" style="fill:#fff" opacity=".92"/>
-      <circle cx="7" cy="7" r="7" style="fill:#fff" opacity=".92"/>
-      <circle cx="0" cy="0" r="6" style="fill:var(--sun)"/>
+    <g transform="translate(58 58)" stroke="var(--mhm-a)" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M0 -38 L0 38 M-32.9 -19 L32.9 19 M-32.9 19 L32.9 -19"/>
+      <g stroke="var(--mhm-b)" stroke-width="3">
+        <path d="M0 -38 l-9 9 M0 -38 l9 9 M0 38 l-9 -9 M0 38 l9 -9"/>
+        <path d="M-32.9 -19 l-2 12 M-32.9 -19 l12 3 M32.9 19 l2 -12 M32.9 19 l-12 -3"/>
+        <path d="M-32.9 19 l12 -3 M-32.9 19 l-2 -12 M32.9 -19 l-12 3 M32.9 -19 l2 12"/>
+      </g>
     </g>
-    <circle cx="118" cy="40" r="4" style="fill:var(--mhm-b)" opacity=".6"/>
-    <circle cx="130" cy="54" r="3" style="fill:var(--mhm-a)" opacity=".5"/>
+    <circle cx="112" cy="38" r="3" style="fill:var(--mhm-a)" opacity=".55"/>
+    <circle cx="124" cy="52" r="2.4" style="fill:var(--mhm-b)" opacity=".5"/>
+    <circle cx="30" cy="112" r="2.4" style="fill:var(--mhm-b)" opacity=".45"/>
+    <circle cx="20" cy="128" r="2" style="fill:var(--mhm-a)" opacity=".4"/>
   </svg>
   <div class="wrap">
     <div class="mhm-top">
       <div class="sec-head" style="margin: 0;">
-        <p class="eyebrow" style="color: #a8426a;">Mental Health Monday · This week</p>
-        <h2>The Importance of <em>Relationships</em></h2>
+        <p class="eyebrow" style="color: #1f5a80;">Mental Health Monday · This week</p>
+        <h2>The Effects of <em>Social Media</em></h2>
       </div>
-      <div class="week" aria-label="Week of Monday, November 23, 2026"><small>Week of</small><b>Nov 23</b></div>
+      <div class="week" aria-label="Week of Monday, November 30, 2026"><small>Week of</small><b>Nov 30</b></div>
     </div>
 
-    <p class="def">Relationships are very important to our mental health because we naturally need connection, support, and a sense of belonging. The people we surround ourselves with can influence how we think, feel, behave, and view ourselves.</p>
+    <p class="def">Social media is any digital platform that lets people create profiles, build communities, and express themselves. It can be a confusing world to navigate — a helpful, enjoyable refuge one moment, and a trigger for unhealthy mental health habits the next.</p>
 
     <div class="sub">
-      <h3 style="font-weight: 700; font-size: 1.5rem;">Why are they important?</h3>
+      <h3 style="font-weight: 700; font-size: 1.5rem;">What counts as social media?</h3>
     </div>
     <div class="why-grid">
       <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
-        <span class="why-label">Emotional support</span>
-        <p>Feeling understood when things get hard.</p>
+        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span>
+        <span class="why-label">Instagram</span>
+        <p>Sharing photos and stories.</p>
       </div>
       <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5"/><path d="M14.3 14.3c2 .3 3.7 2 3.7 4.2"/></svg></span>
-        <span class="why-label">Sense of belonging</span>
-        <p>Feeling accepted, valued, and less alone.</p>
+        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9l6 3-6 3z"/></svg></span>
+        <span class="why-label">YouTube</span>
+        <p>Watching and creating videos.</p>
       </div>
       <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/><path d="M2 10c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/></svg></span>
-        <span class="why-label">Stress relief</span>
-        <p>Talking it out makes problems feel lighter.</p>
+        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <span class="why-label">TikTok</span>
+        <p>Short clips and trends.</p>
       </div>
       <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
-        <span class="why-label">Personal growth</span>
-        <p>Building empathy, patience, and communication.</p>
-      </div>
-      <div class="why-item">
-        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 14.6 8.6 21.8 9.1 16.3 13.8 18 20.8 12 16.9 6 20.8 7.7 13.8 2.2 9.1 9.4 8.6"/></svg></span>
-        <span class="why-label">Self-esteem</span>
-        <p>A reminder of our own worth.</p>
+        <span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <span class="why-label">Snapchat</span>
+        <p>Quick chats and disappearing posts.</p>
       </div>
     </div>
 
     <div class="sub">
-      <h3 style="font-weight: 700; font-size: 1.5rem;">How do relationships affect mental health?</h3>
+      <h3 style="font-weight: 700; font-size: 1.5rem;">Does it help or hurt mental health?</h3>
     </div>
     <div class="rel-compare">
       <div class="rel-col good">
-        <h4>Positive relationships…</h4>
+        <h4>It can help by…</h4>
         <ul>
-          <li>Increase feelings of happiness and security</li>
-          <li>Provide encouragement and reassurance</li>
-          <li>Help reduce feelings of loneliness</li>
-          <li>Create a safe space to express emotions</li>
+          <li>Improving your sense of belonging</li>
+          <li>Encouraging meaningful connections with others</li>
+          <li>Helping you discover your own identity</li>
+          <li>Offering resources and support when you need them</li>
+          <li>Providing stress relief and enjoyment</li>
         </ul>
       </div>
       <div class="rel-col bad">
-        <h4>Negative relationships…</h4>
+        <h4>It can hurt by…</h4>
         <ul>
-          <li>Can contribute to stress and anxiety</li>
-          <li>May lower self-esteem and confidence</li>
-          <li>Can create feelings of insecurity or loneliness</li>
-          <li>May make it difficult to express yourself freely</li>
+          <li>Encouraging social and body image comparison</li>
+          <li>Lowering self-esteem</li>
+          <li>Fueling FOMO and compulsive checking</li>
+          <li>Overloading your brain's dopamine pathways</li>
+          <li>Enabling cyberbullying</li>
         </ul>
       </div>
     </div>
 
     <div class="sub">
-      <h3 style="font-weight: 700; font-size: 1.5rem;">What makes a relationship healthy?</h3>
-      <p class="lede">Tap a card to see what it actually sounds like.</p>
-    </div>
-    <div class="flip-grid">
-      <div class="flip-card">
-        <button type="button" class="flip-card-inner" data-label="Trust" aria-pressed="false" aria-label="Trust — press to see an example.">
-          <span class="flip-face flip-front"><span class="tag">Trust</span><p>Feeling comfortable being yourself.</p></span>
-          <span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“I can be myself around you without pretending.”</p></span>
-        </button>
-      </div>
-      <div class="flip-card">
-        <button type="button" class="flip-card-inner" data-label="Communication" aria-pressed="false" aria-label="Communication — press to see an example.">
-          <span class="flip-face flip-front"><span class="tag">Communication</span><p>Being able to express your thoughts and feelings openly.</p></span>
-          <span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“Hey, that comment bothered me. Can we talk about it?”</p></span>
-        </button>
-      </div>
-      <div class="flip-card">
-        <button type="button" class="flip-card-inner" data-label="Respect" aria-pressed="false" aria-label="Respect — press to see an example.">
-          <span class="flip-face flip-front"><span class="tag">Respect</span><p>Acknowledging feelings, boundaries, and differences.</p></span>
-          <span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“I see it differently, but I get why you feel that way.”</p></span>
-        </button>
-      </div>
-      <div class="flip-card">
-        <button type="button" class="flip-card-inner" data-label="Support" aria-pressed="false" aria-label="Support — press to see an example.">
-          <span class="flip-face flip-front"><span class="tag">Support</span><p>Encouraging one another through good and hard times.</p></span>
-          <span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“You've got this. Want me to come with you?”</p></span>
-        </button>
-      </div>
-      <div class="flip-card">
-        <button type="button" class="flip-card-inner" data-label="Boundaries" aria-pressed="false" aria-label="Boundaries — press to see an example.">
-          <span class="flip-face flip-front"><span class="tag">Boundaries</span><p>Understanding and respecting limits.</p></span>
-          <span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“I can't talk tonight, but can we catch up tomorrow?”</p></span>
-        </button>
-      </div>
-      <div class="flip-card">
-        <button type="button" class="flip-card-inner" data-label="Reciprocity" aria-pressed="false" aria-label="Reciprocity — press to see an example.">
-          <span class="flip-face flip-front"><span class="tag">Reciprocity</span><p>All people making an effort to maintain the relationship.</p></span>
-          <span class="flip-face flip-back"><span class="flip-kicker">What it sounds like</span><p>“You always check on me. How are <em>you</em> doing?”</p></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="sub">
-      <h3 style="font-weight: 700; font-size: 1.5rem;">How can we build stronger relationships?</h3>
+      <h3 style="font-weight: 700; font-size: 1.5rem;">Using social media mindfully</h3>
       <p class="lede">Check off the ones you'll try this week — it's saved right here in your browser.</p>
     </div>
-    <ol class="step-timeline" id="stepTimeline" data-storage-key="mhm-2026-11-23-steps">
+    <ol class="step-timeline" id="stepTimeline" data-storage-key="mhm-2026-11-30-steps">
       <li class="step-timeline-item">
         <span class="step-num" aria-hidden="true">1</span>
         <div class="step-body">
-          <p class="step-title">Practice active listening</p>
-          <p class="step-sub">Instead of just waiting for your turn to speak.</p>
+          <p class="step-title">Set boundaries for yourself</p>
+          <p class="step-sub">Stay away from accounts that bully, compare, or put others down.</p>
           <label class="step-toggle"><input type="checkbox" data-step="1"><span>Try this week</span></label>
         </div>
       </li>
       <li class="step-timeline-item">
         <span class="step-num" aria-hidden="true">2</span>
         <div class="step-body">
-          <p class="step-title">Check in on friends and family</p>
+          <p class="step-title">Remember what you see is a snapshot</p>
+          <p class="step-sub">Not someone's full, unfiltered reality.</p>
           <label class="step-toggle"><input type="checkbox" data-step="2"><span>Try this week</span></label>
         </div>
       </li>
       <li class="step-timeline-item">
         <span class="step-num" aria-hidden="true">3</span>
         <div class="step-body">
-          <p class="step-title">Communicate your feelings honestly</p>
+          <p class="step-title">Check in with your mood</p>
+          <p class="step-sub">If you feel low or anxious, close the app and take a moment to be present.</p>
           <label class="step-toggle"><input type="checkbox" data-step="3"><span>Try this week</span></label>
-        </div>
-      </li>
-      <li class="step-timeline-item">
-        <span class="step-num" aria-hidden="true">4</span>
-        <div class="step-body">
-          <p class="step-title">Make time for those who matter to you</p>
-          <label class="step-toggle"><input type="checkbox" data-step="4"><span>Try this week</span></label>
-        </div>
-      </li>
-      <li class="step-timeline-item">
-        <span class="step-num" aria-hidden="true">5</span>
-        <div class="step-body">
-          <p class="step-title">Respect other people's boundaries</p>
-          <p class="step-sub">And their perspectives.</p>
-          <label class="step-toggle"><input type="checkbox" data-step="5"><span>Try this week</span></label>
-        </div>
-      </li>
-      <li class="step-timeline-item">
-        <span class="step-num" aria-hidden="true">6</span>
-        <div class="step-body">
-          <p class="step-title">Show appreciation</p>
-          <p class="step-sub">Through small acts of kindness.</p>
-          <label class="step-toggle"><input type="checkbox" data-step="6"><span>Try this week</span></label>
-        </div>
-      </li>
-      <li class="step-timeline-item">
-        <span class="step-num" aria-hidden="true">7</span>
-        <div class="step-body">
-          <p class="step-title">Be willing to apologize, forgive, and learn</p>
-          <p class="step-sub">From misunderstandings.</p>
-          <label class="step-toggle"><input type="checkbox" data-step="7"><span>Try this week</span></label>
         </div>
       </li>
     </ol>
@@ -657,7 +571,7 @@ footer p { color: var(--muted); font-size: .9rem; }
     </div>
 
     <div class="sub"><h3 style="font-weight: 700; font-size: 1.25rem;">Important reminders</h3></div>
-    <p class="mhm-pullquote">You do not need hundreds of friends to feel connected — a few relationships can make a difference. Asking for support is a sign of self-awareness, not weakness. It's okay to outgrow certain relationships. Healthy relationships should let you feel respected and accepted. And you can care about someone while still establishing boundaries.</p>
+    <p class="mhm-pullquote">Social media isn't good or bad on its own — it's a tool. It can connect you to community and support, or quietly fuel comparison and anxiety, and the difference is almost always in how, and how much, you use it. If a platform starts making you feel worse, that's information, not something to push through.</p>
   </div>
 </section>
 <!-- ============ END MENTAL HEALTH MONDAY ============ -->

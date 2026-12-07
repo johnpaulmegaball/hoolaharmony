@@ -78,8 +78,8 @@ section { padding-block: clamp(40px, 7vw, 72px); position: relative; }
 /* Nav: a cardstock strip pinned along the top */
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 2px dashed var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 16px; padding-block: 8px; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; color: var(--fg); text-decoration: none; font-size: 1.15rem; white-space: nowrap; }
-.brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 2px var(--hibiscus); }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; color: var(--fg); text-decoration: none; font-size: 1.15rem; white-space: nowrap; flex-shrink: 0; }
+.brand img { width: 40px; height: 40px; aspect-ratio: 1; flex-shrink: 0; object-fit: cover; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 2px var(--hibiscus); }
 .nav ul { list-style: none; display: flex; gap: 4px; padding: 0; margin: 0 0 0 auto; overflow-x: auto; scrollbar-width: none; }
 .nav ul a { display: block; padding: 6px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap; }
 .nav ul a:hover { background: var(--pink-soft); color: var(--hibiscus); }

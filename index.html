@@ -304,6 +304,43 @@ td.yes { color: var(--turtle); font-weight: 600; }
 #monday .lei-link-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 640px) { #monday .lei-widget { grid-template-columns: 1fr; } #monday .lei-form { justify-content: center; } #monday .lei-chips { justify-content: center; } #monday .lei-actions { justify-content: center; } }
 
+/* Bedtime calculator: Sleep week's interactive */
+#monday .bedtime-widget { margin-top: 28px; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 20px; }
+#monday .bedtime-input-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#monday .bedtime-input-row label { font-weight: 700; font-size: .95rem; }
+#monday .bedtime-input-row input[type="time"] { padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); font-family: var(--body); font-size: 1rem; background: var(--bg); color: var(--fg); }
+#monday .bedtime-input-row input[type="time"]:focus-visible { outline: 3px solid var(--sun); outline-offset: 1px; }
+#monday .bedtime-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#monday .bedtime-tile { background: var(--bg); border: 2px dashed var(--line); border-radius: 14px; padding: 16px; text-align: center; display: grid; gap: 4px; align-content: center; }
+#monday .bedtime-tile b { font-family: var(--display); font-size: 1.7rem; color: var(--mhm-a-text); font-variant-numeric: tabular-nums; }
+#monday .bedtime-tile span { font-size: .82rem; color: var(--muted); font-weight: 600; }
+#monday .bedtime-tile.is-ideal { border-style: solid; border-color: var(--mhm-a); background: var(--mhm-tint); }
+#monday .bedtime-note { font-size: .85rem; color: var(--muted); margin: 0; }
+@media (max-width: 640px) { #monday .bedtime-results { grid-template-columns: 1fr; } }
+
+/* Sleep battery: Sleep week's interactive */
+#monday .battery-widget { margin-top: 28px; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px); gap: 28px; align-items: start; }
+#monday .battery-sliders { display: grid; gap: 12px; }
+#monday .battery-row { display: grid; grid-template-columns: 40px 1fr 72px; align-items: center; gap: 10px; }
+#monday .battery-row .day { font-weight: 700; font-size: .9rem; }
+#monday .battery-row input[type="range"] { width: 100%; accent-color: var(--mhm-a); }
+#monday .battery-row input[type="range"]:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+#monday .battery-row .val { font-variant-numeric: tabular-nums; font-size: .86rem; color: var(--muted); font-weight: 600; text-align: right; }
+#monday .battery-footnote { font-size: .8rem; color: var(--muted); margin: 2px 0 0; }
+#monday .battery-reset { all: unset; cursor: pointer; font-family: var(--body); font-size: .85rem; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+#monday .battery-reset:hover { color: var(--mhm-a); }
+#monday .battery-reset:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 4px; }
+#monday .battery-visual { display: grid; justify-items: center; align-content: start; gap: 14px; }
+#monday .battery-svg-wrap { position: relative; width: 120px; aspect-ratio: 100 / 180; }
+#monday .battery-svg-wrap svg { width: 100%; height: 100%; display: block; }
+#monday .battery-pct { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.4rem; color: var(--fg); }
+#monday .battery-fill-rect { transition: transform .5s ease; }
+#monday .battery-debt { font-weight: 700; text-align: center; margin: 0; }
+#monday .battery-avg { font-size: .88rem; color: var(--muted); text-align: center; margin: 0; }
+#monday .battery-message { margin-top: 20px; padding: 16px 20px; border-radius: 14px; background: var(--mhm-tint); border-left: 6px solid var(--mhm-a); font-size: .95rem; }
+@media (max-width: 760px) { #monday .battery-widget { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { #monday .battery-fill-rect { transition: none; } }
+
 /* Important reminders: a pull-quote instead of a second dashed box */
 #monday .mhm-pullquote { margin-top: 12px; padding: 22px 26px 22px 30px; border-left: 6px solid var(--mhm-a); background: var(--mhm-tint, var(--pink-soft)); border-radius: 4px 16px 16px 4px; position: relative; font-size: 1.05rem; color: var(--fg); }
 #monday .mhm-pullquote::before { content: "✿"; position: absolute; top: -14px; left: -14px; width: 30px; height: 30px; border-radius: 50%; background: var(--mhm-a-text); color: #fff; display: grid; place-items: center; font-size: .95rem; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
@@ -1232,6 +1269,157 @@ footer p { color: var(--muted); font-size: .9rem; }
     return null;
   }
 
+  function initBedtimeCalculator() {
+    var STORAGE_KEY = 'mhm-2026-12-07-wake';
+    var wakeInput = document.getElementById('bedtimeWake');
+    var tile10 = document.getElementById('bedtimeTile10');
+    var tile9 = document.getElementById('bedtimeTile9');
+    var tile8 = document.getElementById('bedtimeTile8');
+    if (!wakeInput || !tile10 || !tile9 || !tile8) return null;
+
+    function formatClock(totalMinutes) {
+      var DAY = 24 * 60;
+      var m = ((totalMinutes % DAY) + DAY) % DAY;
+      var h24 = Math.floor(m / 60);
+      var min = m % 60;
+      var period = h24 >= 12 ? 'PM' : 'AM';
+      var h12 = h24 % 12;
+      if (h12 === 0) h12 = 12;
+      var minStr = min < 10 ? '0' + min : String(min);
+      return h12 + ':' + minStr + ' ' + period;
+    }
+
+    function render() {
+      var val = wakeInput.value;
+      if (!val || val.indexOf(':') === -1) return;
+      var parts = val.split(':');
+      var wakeMinutes = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      if (isNaN(wakeMinutes)) return;
+      tile10.textContent = formatClock(wakeMinutes - 10 * 60);
+      tile9.textContent = formatClock(wakeMinutes - 9 * 60);
+      tile8.textContent = formatClock(wakeMinutes - 8 * 60);
+      try { localStorage.setItem(STORAGE_KEY, val); } catch (e) {}
+    }
+
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) wakeInput.value = saved;
+    } catch (e) {}
+
+    wakeInput.addEventListener('input', render);
+    render();
+    return null;
+  }
+
+  function initSleepBattery() {
+    var STORAGE_KEY = 'mhm-2026-12-07-sleep';
+    var WEEKLY_NEED = 56;
+    var DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+    var DAY_LABELS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+    var DEFAULTS = { mon: 7, tue: 6.5, wed: 7, thu: 6, fri: 7.5, sat: 9.5, sun: 9 };
+
+    var sliders = {};
+    DAYS.forEach(function (d) { sliders[d] = document.getElementById('batterySlider-' + d); });
+    if (!sliders.mon) return null;
+
+    var fillRect = document.getElementById('batteryFillRect');
+    var pctEl = document.getElementById('batteryPct');
+    var debtEl = document.getElementById('batteryDebt');
+    var avgEl = document.getElementById('batteryAvg');
+    var messageEl = document.getElementById('batteryMessage');
+    var resetBtn = document.getElementById('batteryReset');
+
+    function load() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed === 'object') return parsed;
+      } catch (e) {}
+      return null;
+    }
+    function save(values) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(values)); } catch (e) {}
+    }
+
+    function formatHours(h) {
+      var rounded = Math.round(h * 2) / 2;
+      var whole = Math.floor(rounded + 1e-9);
+      var isHalf = (rounded - whole) >= 0.25;
+      return isHalf ? (whole + 'h 30m') : (whole + 'h');
+    }
+
+    function render() {
+      var values = {};
+      var total = 0;
+      DAYS.forEach(function (d) {
+        var v = parseFloat(sliders[d].value);
+        values[d] = v;
+        total += v;
+      });
+
+      DAYS.forEach(function (d) {
+        var valEl = document.getElementById('batteryVal-' + d);
+        if (valEl) valEl.textContent = formatHours(values[d]);
+      });
+
+      var pct = Math.min(100, Math.round((total / WEEKLY_NEED) * 100));
+      var debt = Math.max(0, WEEKLY_NEED - total);
+      var avg = total / 7;
+
+      if (fillRect) {
+        fillRect.style.transform = 'scaleY(' + (pct / 100) + ')';
+        var color = pct >= 100 ? 'var(--mhm-b)' : (pct >= 85 ? 'color-mix(in srgb, var(--mhm-b) 55%, #fff)' : '#e8805c');
+        fillRect.setAttribute('fill', color);
+      }
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (debtEl) debtEl.textContent = debt > 0 ? (formatHours(debt) + ' of sleep debt') : 'No sleep debt';
+      if (avgEl) avgEl.textContent = 'Average: ' + formatHours(avg) + ' a night';
+
+      if (messageEl) {
+        var weekdayAvg = (values.mon + values.tue + values.wed + values.thu + values.fri) / 5;
+        var weekendAvg = (values.sat + values.sun) / 2;
+        var msg;
+        if (debt <= 0) {
+          msg = 'Fully charged. You\'re getting the 8–10 hours teens need. Keep that schedule steady.';
+        } else if (debt <= 4) {
+          msg = 'Running a little low. Try moving your bedtime 15–30 minutes earlier on school nights.';
+        } else {
+          msg = 'Your battery is draining. Missing this much sleep makes it harder to focus, manage stress, and keep your mood steady. Start with one change from the habits list below.';
+        }
+        if (debt > 0 && (weekendAvg - weekdayAvg) >= 2) {
+          msg += ' Sleeping in on weekends helps a little, but it can throw off your body clock for Monday. A steady schedule works better.';
+        }
+        messageEl.textContent = msg;
+      }
+
+      save(values);
+    }
+
+    var saved = load();
+    DAYS.forEach(function (d) {
+      var slider = sliders[d];
+      var initial = (saved && typeof saved[d] === 'number') ? saved[d] : DEFAULTS[d];
+      slider.value = initial;
+      slider.addEventListener('input', render);
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        DAYS.forEach(function (d) { sliders[d].value = DEFAULTS[d]; });
+        render();
+      });
+    }
+
+    render();
+    return null;
+  }
+
+  function initSleepWidgets() {
+    initBedtimeCalculator();
+    initSleepBattery();
+    return null;
+  }
+
   function wireGenericMhmWidgets() {
     document.querySelectorAll('#monday .flip-card-inner').forEach(function (card) {
       var label = card.getAttribute('data-label') || '';
@@ -1303,6 +1491,54 @@ footer p { color: var(--muted); font-size: .9rem; }
             '<tr><td>Older adults (65+)</td><td>7 – 8 hours per night</td></tr>' +
           '</tbody>' +
         '</table></div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">When should you go to bed?</h3><p class="lede">Tell us when you need to wake up, and we\'ll work backward.</p></div>' +
+        '<div class="bedtime-widget">' +
+          '<div class="bedtime-input-row">' +
+            '<label for="bedtimeWake">I wake up at</label>' +
+            '<input type="time" id="bedtimeWake" value="06:30" aria-label="Wake-up time">' +
+          '</div>' +
+          '<div class="bedtime-results">' +
+            '<div class="bedtime-tile" data-hours="10"><b id="bedtimeTile10"></b><span>for 10 hours</span></div>' +
+            '<div class="bedtime-tile is-ideal" data-hours="9"><b id="bedtimeTile9"></b><span>for 9 hours (ideal)</span></div>' +
+            '<div class="bedtime-tile" data-hours="8"><b id="bedtimeTile8"></b><span>for 8 hours</span></div>' +
+          '</div>' +
+          '<p class="bedtime-note">Times are when to be asleep. Most people take about 15 minutes to fall asleep, so get in bed a little earlier.</p>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">Effects on mental health</h3><p class="lede">Skimping on sleep doesn\'t just make you tired — it affects how your brain works.</p></div>' +
+        '<div class="stats">' +
+          '<div class="stat"><b>Risk</b><span>Raises risk of mental health conditions like depression and anxiety</span></div>' +
+          '<div class="stat"><b>Focus</b><span>Causes brain fog and difficulty concentrating</span></div>' +
+          '<div class="stat"><b>Regulation</b><span>Disrupts how the brain regulates emotions, handles stress, and thinks clearly</span></div>' +
+        '</div>' +
+        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">How charged is your sleep battery?</h3><p class="lede">Drag each night to your best guess and see how your week adds up.</p></div>' +
+        '<div class="battery-widget">' +
+          '<div class="battery-sliders">' +
+            '<p style="font-weight:700;margin:0 0 2px;">How much did you sleep this week?</p>' +
+            '<p class="lede" style="margin:0 0 6px;">Drag each night to your best guess.</p>' +
+            '<div class="battery-row"><label class="day" for="batterySlider-mon">Mon</label><input type="range" min="3" max="12" step="0.5" value="7" id="batterySlider-mon" aria-label="Hours slept Monday"><span class="val" id="batteryVal-mon">7h</span></div>' +
+            '<div class="battery-row"><label class="day" for="batterySlider-tue">Tue</label><input type="range" min="3" max="12" step="0.5" value="6.5" id="batterySlider-tue" aria-label="Hours slept Tuesday"><span class="val" id="batteryVal-tue">6h 30m</span></div>' +
+            '<div class="battery-row"><label class="day" for="batterySlider-wed">Wed</label><input type="range" min="3" max="12" step="0.5" value="7" id="batterySlider-wed" aria-label="Hours slept Wednesday"><span class="val" id="batteryVal-wed">7h</span></div>' +
+            '<div class="battery-row"><label class="day" for="batterySlider-thu">Thu</label><input type="range" min="3" max="12" step="0.5" value="6" id="batterySlider-thu" aria-label="Hours slept Thursday"><span class="val" id="batteryVal-thu">6h</span></div>' +
+            '<div class="battery-row"><label class="day" for="batterySlider-fri">Fri</label><input type="range" min="3" max="12" step="0.5" value="7.5" id="batterySlider-fri" aria-label="Hours slept Friday"><span class="val" id="batteryVal-fri">7h 30m</span></div>' +
+            '<div class="battery-row"><label class="day" for="batterySlider-sat">Sat</label><input type="range" min="3" max="12" step="0.5" value="9.5" id="batterySlider-sat" aria-label="Hours slept Saturday"><span class="val" id="batteryVal-sat">9h 30m</span></div>' +
+            '<div class="battery-row"><label class="day" for="batterySlider-sun">Sun</label><input type="range" min="3" max="12" step="0.5" value="9" id="batterySlider-sun" aria-label="Hours slept Sunday"><span class="val" id="batteryVal-sun">9h</span></div>' +
+            '<p class="battery-footnote">Based on the 8–10 hours teens need — a full charge is 8 hours × 7 nights = 56 hours a week.</p>' +
+            '<button type="button" class="battery-reset" id="batteryReset">Reset to defaults</button>' +
+          '</div>' +
+          '<div class="battery-visual">' +
+            '<div class="battery-svg-wrap">' +
+              '<svg viewBox="0 0 100 180" aria-hidden="true">' +
+                '<rect x="38" y="2" width="24" height="10" rx="3" fill="var(--mhm-a)"></rect>' +
+                '<rect x="8" y="14" width="84" height="164" rx="16" fill="none" stroke="var(--mhm-a)" stroke-width="4"></rect>' +
+                '<rect class="battery-fill-rect" id="batteryFillRect" x="13" y="19" width="74" height="154" rx="11" fill="var(--mhm-b)" style="transform-box: fill-box; transform-origin: bottom;"></rect>' +
+              '</svg>' +
+              '<div class="battery-pct" id="batteryPct" aria-hidden="true">100%</div>' +
+            '</div>' +
+            '<p class="battery-debt" id="batteryDebt">No sleep debt</p>' +
+            '<p class="battery-avg" id="batteryAvg">Average: 7h 30m a night</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="battery-message" id="batteryMessage" role="status">Fully charged. You\'re getting the 8–10 hours teens need. Keep that schedule steady.</div>' +
         '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">Healthy sleep habits</h3><p class="lede">Check off the ones you\'ll try this week — it\'s saved right here in your browser.</p></div>' +
         '<ol class="step-timeline" id="stepTimeline" data-storage-key="mhm-2026-12-07-steps">' +
           '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">1</span><div class="step-body"><p class="step-title">Stick to a schedule</p><p class="step-sub">Go to bed and wake up around the same time every day, including weekends, to keep your body clock steady.</p><label class="step-toggle"><input type="checkbox" data-step="1"><span>Try this week</span></label></div></li>' +
@@ -1313,14 +1549,9 @@ footer p { color: var(--muted); font-size: .9rem; }
           '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">6</span><div class="step-body"><p class="step-title">Mind late meals and drinks</p><p class="step-sub">Finish big meals a few hours before bed (a light snack is fine), and cut back on heavy fluids right before sleeping.</p><label class="step-toggle"><input type="checkbox" data-step="6"><span>Try this week</span></label></div></li>' +
           '<li class="step-timeline-item"><span class="step-num" aria-hidden="true">7</span><div class="step-body"><p class="step-title">Make your room sleep-friendly</p><p class="step-sub">Keep the space cool, dark, and quiet. Use blackout curtains, earplugs, or white noise if needed.</p><label class="step-toggle"><input type="checkbox" data-step="7"><span>Try this week</span></label></div></li>' +
         '</ol>' +
-        '<div class="sub"><h3 style="font-weight: 700; font-size: 1.5rem;">Effects on mental health</h3><p class="lede">Skimping on sleep doesn\'t just make you tired — it affects how your brain works.</p></div>' +
-        '<div class="stats">' +
-          '<div class="stat"><b>Risk</b><span>Raises risk of mental health conditions like depression and anxiety</span></div>' +
-          '<div class="stat"><b>Focus</b><span>Causes brain fog and difficulty concentrating</span></div>' +
-          '<div class="stat"><b>Regulation</b><span>Disrupts how the brain regulates emotions, handles stress, and thinks clearly</span></div>' +
-        '</div>' +
         '<div class="sub"><h3 style="font-weight: 700; font-size: 1.25rem;">Exam season</h3></div>' +
         '<p class="mhm-pullquote">“Early to bed and early to rise makes a man healthy, wealthy, and wise.” — Benjamin Franklin. As we enter exam season, remember: getting a healthy amount of sleep is as important as studying. Happy holidays!</p>',
+      init: initSleepWidgets,
     },
     {
       slug: 'social-media',
